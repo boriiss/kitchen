@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Уютная кухня</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header__row">
+        <a href="#" class="header__logo">
+          <span class="header__logo-icon"><img src="img/Frame.png" alt="Логотип"></span>
+          <span class="header__logo-title">Уютная <span class="header__logo-title--accent">кухня</span></span>
+        </a>
+        <nav class="header__nav" id="nav">
+          <a href="#menu" class="header__nav-link">Меню</a>
+          <a href="#booking" class="header__nav-link header__nav-link--accent">К бронированию</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero container">
+      <picture>
+        <source srcset="img/heroImgM.png" media="(max-width: 959px)">
+        <img src="img/heroImg.png" alt="Интерьер ресторана" class="hero__img">
+      </picture>
+      <h1 class="hero__title">Домашняя кухня в центре города</h1>
+      <div class="hero__desc">Бронируйте стол онлайн — мы подготовим всё к вашему приходу.</div>
+      <a href="#booking" class="hero__btn">Забронировать стол</a>
+      <p class="hero__hint hero__hint--desktop">
+        <span class="hero__hint-muted">Нравится атмосфера?</span>
+        <a href="#booking" class="hero__to-form">перейти к форме бронирования</a>
+      </p>
+    </section>
+    <section class="gallery container" id="menu" aria-label="Галерея блюд">
+      <p class="gallery__hint gallery__hint--mobile">
+        <span class="hero__hint-muted">Нравится атмосфера?</span>
+        <a href="#booking" class="hero__to-form">перейти к форме бронирования</a>
+      </p>
+      <div class="gallery__viewport">
+        <button type="button" class="gallery__arrow gallery__arrow--left" id="galleryPrev" aria-label="Предыдущие фото">
+          <svg class="gallery__arrow-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/>
+          </svg>
+        </button>
+        <div class="gallery__slider" id="gallerySlider">
+          <!-- Изображения подставляются скриптом -->
+        </div>
+        <button type="button" class="gallery__arrow gallery__arrow--right" id="galleryNext" aria-label="Следующие фото">
+          <svg class="gallery__arrow-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/>
+          </svg>
+        </button>
+      </div>
+      <div class="gallery__dots" id="galleryDots">
+        <!-- Dots рендерятся через JS -->
+      </div>
+    </section>
+    <section class="faq container">
+      <h2 class="faq__title">Частые вопросы</h2>
+      <div class="faq__list">
+        <div class="faq__item faq__item--open">
+          <button type="button" class="faq__question">Часы работы <span class="faq__icon" aria-hidden="true">−</span></button>
+          <div class="faq__answer">Пн–Чт 10:00–22:00 · Пт–Сб 10:00–23:00 · Вс 11:00–21:00</div>
+        </div>
+        <div class="faq__item faq__item--open">
+          <button type="button" class="faq__question">Как добраться <span class="faq__icon" aria-hidden="true">−</span></button>
+          <div class="faq__answer">м. Тверская, 5 минут пешком. Вход со двора, домофон 42.</div>
+        </div>
+        <div class="faq__item faq__item--open">
+          <button type="button" class="faq__question">Детям и особые пожелания <span class="faq__icon" aria-hidden="true">−</span></button>
+          <div class="faq__answer">Детское меню и стульчики. Сообщите об аллергиях в форме бронирования.</div>
+        </div>
+      </div>
+    </section>
+    <section class="booking container" id="booking">
+      <div class="booking__card">
+        <h2 class="booking__title">Бронирование стола</h2>
+        <div class="booking__desc">Заполните поля — перезвоним для подтверждения.</div>
+        <form class="booking__form" id="bookingForm">
+          <label class="booking__label" for="name">Имя</label>
+          <input class="booking__input" id="name" name="name" type="text" required autocomplete="given-name">
+          <label class="booking__label" for="surname">Фамилия</label>
+          <input class="booking__input" id="surname" name="surname" type="text" required autocomplete="family-name">
+          <label class="booking__label" for="email">Email</label>
+          <input class="booking__input" id="email" name="email" type="email" required autocomplete="email">
+          <label class="booking__label" for="phone">Телефон</label>
+          <input class="booking__input" id="phone" name="phone" type="tel" required autocomplete="tel">
+          <button class="booking__btn" type="submit">Отправить</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal__content">
+      <div class="modal__title" id="modalTitle">Заявка отправлена</div>
+      <div class="modal__desc">Спасибо! Мы свяжемся с Вами в ближайшее время для подтверждения брони.</div>
+      <button type="button" class="modal__btn" id="modalClose">Закрыть</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
